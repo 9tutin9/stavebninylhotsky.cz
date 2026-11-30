@@ -159,5 +159,16 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null; if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) window.va('event', { name: 'klik_telefon' });
+    else if (h.indexOf('vanocni-stromky') >= 0) window.va('event', { name: 'klik_vanocni_stranka' });
+    else if (h.indexOf('maps') >= 0 || h.indexOf('google.com/maps') >= 0) window.va('event', { name: 'klik_mapa' });
+  }, true);
+</script>
 </body>
 </html>
