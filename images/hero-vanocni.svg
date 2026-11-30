@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" width="1600" height="480" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d3b20"/><stop offset="0.6" stop-color="#14532d"/><stop offset="1" stop-color="#1c6b3c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="34%" r="60%">
+      <stop offset="0" stop-color="#f7941e" stop-opacity="0.50"/>
+      <stop offset="0.58" stop-color="#f7941e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="480" fill="url(#hg)"/>
+  <rect width="1600" height="480" fill="url(#glow)"/>
+  <g fill="#ffffff" opacity="0.14"><circle cx="120" cy="80" r="4"/><circle cx="300" cy="140" r="3"/><circle cx="220" cy="260" r="4"/><circle cx="80" cy="360" r="3"/><circle cx="1150" cy="70" r="4"/><circle cx="1300" cy="150" r="3"/><circle cx="980" cy="110" r="3"/><circle cx="1480" cy="300" r="3"/><circle cx="1060" cy="330" r="3"/><circle cx="1500" cy="90" r="4"/></g>
+
+  <g transform="translate(1360,205) scale(1.55)"><path d="M60 4 l6 13 14 1.5 -10.5 9.5 3.4 14 -12.9-7.8 -12.9 7.8 3.4-14 -10.5-9.5 14-1.5z" fill="#ffcf2e" stroke="#e8a900" stroke-width="1.5"/><polygon points="60,22 88,60 32,60" fill="#1c8043"/><polygon points="60,46 98,96 22,96" fill="#1c8043"/><polygon points="60,80 108,130 12,130" fill="#1c8043"/><rect x="52" y="130" width="16" height="16" rx="2" fill="#6f4420"/><circle cx="60" cy="42" r="4" fill="#ff4d4d"/><circle cx="49" cy="78" r="4.5" fill="#f7941e"/><circle cx="73" cy="76" r="4.5" fill="#3b82f6"/><circle cx="60" cy="104" r="5" fill="#ffd21f"/><circle cx="41" cy="118" r="4.5" fill="#ff4d4d"/><circle cx="83" cy="116" r="4.5" fill="#3b82f6"/><circle cx="60" cy="68" r="3.5" fill="#ffd21f"/></g>
+  <g transform="translate(1110,58) scale(2.6)"><path d="M60 4 l6 13 14 1.5 -10.5 9.5 3.4 14 -12.9-7.8 -12.9 7.8 3.4-14 -10.5-9.5 14-1.5z" fill="#ffcf2e" stroke="#e8a900" stroke-width="1.5"/><polygon points="60,22 88,60 32,60" fill="#1c8043"/><polygon points="60,46 98,96 22,96" fill="#1c8043"/><polygon points="60,80 108,130 12,130" fill="#1c8043"/><rect x="52" y="130" width="16" height="16" rx="2" fill="#6f4420"/><circle cx="60" cy="42" r="4" fill="#ff4d4d"/><circle cx="49" cy="78" r="4.5" fill="#f7941e"/><circle cx="73" cy="76" r="4.5" fill="#3b82f6"/><circle cx="60" cy="104" r="5" fill="#ffd21f"/><circle cx="41" cy="118" r="4.5" fill="#ff4d4d"/><circle cx="83" cy="116" r="4.5" fill="#3b82f6"/><circle cx="60" cy="68" r="3.5" fill="#ffd21f"/></g>
+
+  <text x="90" y="120" font-size="26" font-weight="800" fill="#ffffff" opacity="0.85" letter-spacing="2">STAVEBNINY LHOTSKÝ · VÍTKOV</text>
+  <text x="88" y="232" font-size="92" font-weight="900" fill="#ffffff" letter-spacing="1">VÁNOČNÍ <tspan fill="#f7941e">STROMKY</tspan></text>
+  <text x="90" y="302" font-size="40" font-weight="700" fill="#eafff0">Neopadavé jedle · už od 649 Kč · od 1. prosince</text>
+  <rect x="90" y="347" rx="16" ry="16" width="470" height="80" fill="#f7941e"/>
+  <text x="325" y="400" font-size="38" font-weight="900" fill="#ffffff" text-anchor="middle">Vyberte si stromek →</text>
+</svg>

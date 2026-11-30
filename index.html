@@ -33,6 +33,7 @@
            <li><a href="onas.html">O nás</a></li>
            <li><a href="sluzby.html">Služby</a></li>
            <li><a href="cenik.html">Ceník</a></li>
+           <li><a href="vanocni-stromky.html">🎄 Stromky</a></li>
            <div class="tlacitko">
            <li><a href="kontakt.html">Kontakt</a></li>
           </div>
@@ -41,7 +42,7 @@
        </nav>
        <button id="themeToggle" class="theme-toggle" aria-label="Přepnout motiv" title="Přepnout motiv">☀️</button>
       </div>
-     <img src="images/herobanner.png" alt="Baner" class="responsive-banner">
+     <a href="vanocni-stromky.html" title="Vánoční stromky – od 649 Kč"><img src="images/hero-vanocni.svg" alt="Vánoční stromky – neopadavé jedle od 649 Kč, Vítkov" class="responsive-banner"></a>
    </header>
 
    <div class="hero reveal">
@@ -121,7 +122,7 @@
 
      <section class="kontakt reveal">
        <h2>Kontakt</h2>
-       <p>Telefon: +420 123 456 789<br>Email: info@stavebninylhotsky.cz</p>
+       <p>Telefon: +420 739 032 676<br>Email: info@stavebninylhotsky.cz</p>
        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1049.9400917733274!2d17.74784002303796!3d49.77588782965018!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4713cf9a73fa603d%3A0x8c0b1d7dc433e735!2sStavebniny%20Lhotsk%C3%BD%20-%20V%C3%ADtkov!5e1!3m2!1scs!2scz!4v1754246449743!5m2!1scs!2scz" width="1000" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
      </section>
      <section class="oteviraci-doby reveal">
@@ -229,5 +230,39 @@
   })();
   </script>
   
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="stromek" viewBox="0 0 120 152"><path d="M60 4 l6 13 14 1.5 -10.5 9.5 3.4 14 -12.9-7.8 -12.9 7.8 3.4-14 -10.5-9.5 14-1.5z" fill="#ffcf2e" stroke="#e8a900" stroke-width="1.5"/><polygon points="60,22 88,60 32,60" fill="var(--tree,#1c8043)"/><polygon points="60,46 98,96 22,96" fill="var(--tree,#1c8043)"/><polygon points="60,80 108,130 12,130" fill="var(--tree,#1c8043)"/><rect x="52" y="130" width="16" height="16" rx="2" fill="#7a4a1e"/><circle cx="60" cy="42" r="4" fill="#ff4d4d"/><circle cx="49" cy="78" r="4.5" fill="#f7941e"/><circle cx="73" cy="76" r="4.5" fill="#3b82f6"/><circle cx="60" cy="104" r="5" fill="#ffd21f"/><circle cx="41" cy="118" r="4.5" fill="#ff4d4d"/><circle cx="83" cy="116" r="4.5" fill="#3b82f6"/><circle cx="60" cy="68" r="3.5" fill="#ffd21f"/></symbol></svg>
+<div id="vanoce-pop" class="vpop" role="dialog" aria-label="Vánoční stromky">
+  <div class="vpop-card">
+    <button class="vpop-x" aria-label="Zavřít" onclick="vpopClose()">×</button>
+    <svg class="vpop-tree" viewBox="0 0 120 152" aria-hidden="true"><use href="#stromek"/></svg>
+    <div class="vpop-eyebrow">🎄 Novinka ve Vítkově</div>
+    <h3 class="vpop-h">Vánoční stromky už od 649 Kč</h3>
+    <p class="vpop-p">Čerstvé neopadavé jedle · Vítkov, Budišovská 256 · od 1. prosince</p>
+    <a class="vpop-btn" href="vanocni-stromky.html">Vybrat stromek →</a>
+  </div>
+</div>
+<style>
+  .vpop{position:fixed;inset:0;z-index:99999;background:rgba(10,20,14,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:18px}
+  .vpop.show{display:flex;animation:vpopfade .25s ease}
+  @keyframes vpopfade{from{opacity:0}to{opacity:1}}
+  .vpop-card{position:relative;background:#fff;border-radius:22px;max-width:380px;width:100%;text-align:center;padding:30px 26px 28px;box-shadow:0 30px 70px rgba(0,0,0,.35);animation:vpopup .32s cubic-bezier(.2,.9,.3,1.3);font-family:'Inter',sans-serif}
+  @keyframes vpopup{from{transform:translateY(18px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+  .vpop-x{position:absolute;top:10px;right:12px;border:0;background:#f1f3f5;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;color:#555}
+  .vpop-tree{width:118px;height:auto;margin:0 auto 6px;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+  .vpop-eyebrow{color:#f7941e;font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:12px}
+  .vpop-h{font-family:'Manrope','Inter',sans-serif;font-size:24px;margin:6px 0 6px;color:#14532d}
+  .vpop-p{color:#5b6472;font-size:14px;margin:0 0 18px;line-height:1.5}
+  .vpop-btn{display:inline-block;background:#f7941e;color:#fff;font-weight:800;text-decoration:none;padding:13px 28px;border-radius:12px;font-size:16px}
+  .vpop-btn:hover{background:#e07e0a}
+</style>
+<script>
+  function vpopClose(){var p=document.getElementById('vanoce-pop');if(p)p.classList.remove('show');try{sessionStorage.setItem('vpop_seen','1')}catch(e){}}
+  (function(){try{if(sessionStorage.getItem('vpop_seen'))return;}catch(e){}
+    setTimeout(function(){var p=document.getElementById('vanoce-pop');if(p)p.classList.add('show');},700);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')vpopClose();});
+    document.addEventListener('click',function(e){if(e.target&&e.target.id==='vanoce-pop')vpopClose();});
+  })();
+</script>
+
 </body>
 </html>
