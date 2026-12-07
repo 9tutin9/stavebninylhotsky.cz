@@ -78,12 +78,14 @@
       </table>
     </div>
   </section>
-   <form class="reveal">
+   <form class="reveal" id="kontakt-form" novalidate>
     <h2>napište nám</h2>
-    <input type="text" placeholder="Vaše jméno" required />
-    <input type="email" placeholder="Váš e-mail" required />
-    <textarea rows="5" placeholder="Zpráva" required></textarea>
-    <button type="submit">Odeslat</button>
+    <input type="text" id="k-name" name="name" autocomplete="name" placeholder="Vaše jméno" required />
+    <input type="email" id="k-email" name="email" autocomplete="email" placeholder="Váš e-mail" required />
+    <textarea id="k-message" name="message" rows="5" placeholder="Zpráva" required></textarea>
+    <input type="text" id="k-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+    <p id="k-status" class="form-status" hidden></p>
+    <button type="submit" id="k-send">Odeslat</button>
     </form>
    </main>
 
@@ -128,6 +130,49 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Odeslání kontaktního formuláře → /api/kontakt (e-mail na prodejnu)
+    (function(){
+      const form = document.getElementById('kontakt-form');
+      if(!form) return;
+      const T0 = Date.now();
+      const status = document.getElementById('k-status');
+      const btn = document.getElementById('k-send');
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const say = (msg, kind) => { status.hidden = false; status.textContent = msg; status.className = 'form-status ' + (kind || ''); };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('k-name').value.trim();
+        const email = document.getElementById('k-email').value.trim();
+        const message = document.getElementById('k-message').value.trim();
+        const website = document.getElementById('k-website').value;
+        if(!name) return say('Napište prosím své jméno.', 'err');
+        if(!emailRe.test(email)) return say('E-mail nevypadá správně.', 'err');
+        if(!message) return say('Napište prosím zprávu.', 'err');
+        const label = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Odesílám…'; status.hidden = true;
+        try {
+          const r = await fetch('/api/kontakt', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, message, website, elapsed: Date.now() - T0 })
+          });
+          const d = await r.json().catch(() => ({}));
+          if(!d.ok){
+            btn.disabled = false; btn.textContent = label;
+            return say(d.error === 'not_configured'
+              ? 'Odesílání zpráv zatím není zapnuté. Zavolejte prosím +420 739 032 676 nebo napište na lhotsky.stavebniny@seznam.cz.'
+              : 'Zprávu se nepodařilo odeslat. Zkuste to prosím znovu nebo zavolejte +420 739 032 676.', 'err');
+          }
+          form.reset();
+          btn.textContent = 'Odesláno ✓';
+          say('Děkujeme! Zprávu jsme přijali a brzy se vám ozveme.', 'ok');
+        } catch(err) {
+          btn.disabled = false; btn.textContent = label;
+          say('Chyba připojení. Zkuste to prosím znovu nebo zavolejte +420 739 032 676.', 'err');
+        }
+      });
+    })();
   </script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>
