@@ -1,0 +1,8 @@
+{
+  "name": "stavebninylhotsky-cz",
+  "private": true,
+  "description": "Web Stavebnin Lhotský – statické stránky + Vercel funkce (api/)",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

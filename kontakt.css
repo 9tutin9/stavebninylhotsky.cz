@@ -56,6 +56,29 @@ form {
     text-align: center;
     text-transform: uppercase;
   }
+
+  form .form-status {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  form .form-status.ok {
+    background: #e7f6ec;
+    color: #176b3a;
+    border: 1px solid #b7e2c6;
+  }
+  form .form-status.err {
+    background: #fdecec;
+    color: #9b2222;
+    border: 1px solid #f4c2c2;
+  }
+  form button:disabled {
+    opacity: 0.7;
+    cursor: default;
+    transform: none;
+  }
   
   .mapa-stred {
     display: block;

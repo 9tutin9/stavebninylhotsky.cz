@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet"/>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap');
 </style>
@@ -226,6 +225,9 @@ html[data-theme='dark'] .category h2{background:rgba(247,148,30,.18);color:#e5e7
 .quote-actions{display:flex;justify-content:flex-end}
 .btn-send{background:var(--color-primary);color:#fff;border:none;border-radius:8px;padding:.6rem 1rem;cursor:pointer}
 .btn-send[disabled]{opacity:.6;cursor:not-allowed;pointer-events:none}
+.quote-form .form-status{margin:0;padding:10px 12px;border-radius:8px;font-size:.92rem;text-align:center}
+.quote-form .form-status.ok{background:#e7f6ec;color:#176b3a;border:1px solid #b7e2c6}
+.quote-form .form-status.err{background:#fdecec;color:#9b2222;border:1px solid #f4c2c2}
 @media(max-width:720px){.quote-form .q-grid{grid-template-columns:1fr}}
 .quote-success{padding:20px 14px 28px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .quote-success .qs-icon{font-size:32px}
@@ -254,7 +256,7 @@ html[data-theme='dark'] .category h2{background:rgba(247,148,30,.18);color:#e5e7
         <button id="quoteClose" class="close" aria-label="Zavřít">✕</button>
       </div>
       <div id="quoteList" class="quote-list"></div>
-      <form id="quoteForm" action="https://formspree.io/f/xblkwleg" method="POST" class="quote-form">
+      <form id="quoteForm" class="quote-form" novalidate>
         <div class="q-grid">
           <input required name="name" placeholder="Jméno a příjmení">
           <input required type="email" name="email" placeholder="E‑mail">
@@ -262,6 +264,8 @@ html[data-theme='dark'] .category h2{background:rgba(247,148,30,.18);color:#e5e7
         </div>
         <textarea name="note" placeholder="Poznámka k poptávce"></textarea>
         <textarea id="quoteItemsField" name="message" style="display:none"></textarea>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <p id="quoteStatus" class="form-status" hidden></p>
         <div class="quote-actions">
           <button type="submit" class="btn-send">Odeslat poptávku</button>
         </div>
@@ -368,55 +372,46 @@ html[data-theme='dark'] .category h2{background:rgba(247,148,30,.18);color:#e5e7
     if(rm) removeItem(Number(rm.dataset.id));
   });
 
-  form.addEventListener('submit', ()=>{ /* po odeslání necháme Formspree načíst svůj thank you */ localStorage.removeItem('quote_cart'); });
-
-  // EmailJS integrace – vyplňte vaše údaje
-  const EMAILJS_SERVICE_ID = 'service_2m0ehr5';
-  const EMAILJS_TEMPLATE_ADMIN = 'template_nmx6i5o';
-  const EMAILJS_TEMPLATE_CUSTOMER = 'template_hwmz4u9';
-  const EMAILJS_PUBLIC_KEY = 'W_ilTd3ywbbkGEhd2';
-  try { if(window.emailjs && EMAILJS_PUBLIC_KEY!=='YOUR_PUBLIC_KEY') emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch(_e) {}
-
+  // Odeslání poptávky → /api/kontakt (e-mail na prodejnu + potvrzení zákazníkovi)
+  const quoteT0 = Date.now();
+  const quoteStatus = document.getElementById('quoteStatus');
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const sayQuote = (msg, kind) => { quoteStatus.hidden = false; quoteStatus.textContent = msg; quoteStatus.className = 'form-status ' + (kind || ''); };
   form.addEventListener('submit', async (e)=>{
     e.preventDefault();
     const submitBtn = form.querySelector('.btn-send');
-    const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Zpracovávám…';
-    submitBtn.setAttribute('disabled', 'disabled');
-    let sentOk = false;
-    const fd = new FormData(form);
-    const customer_name = String(fd.get('name')||'').trim();
-    const customer_email = String(fd.get('email')||'').trim();
-    const phone = String(fd.get('phone')||'').trim();
-    const note = String(fd.get('note')||'').trim();
-    const items_text = itemsField.value || '';
-
-    const common = { customer_name, customer_email, phone, note, items_text, subject: `Poptávka z webu – ${customer_name}` };
+    const label = submitBtn.textContent;
+    const el = form.elements;
+    const name = String(el['name'].value||'').trim();
+    const email = String(el['email'].value||'').trim();
+    const phone = String(el['phone'].value||'').trim();
+    const note = String(el['note'].value||'').trim();
+    const items = itemsField.value || '';
+    if(!name) return sayQuote('Napište prosím své jméno.', 'err');
+    if(!emailRe.test(email)) return sayQuote('E-mail nevypadá správně.', 'err');
+    if(!items && !note) return sayQuote('Přidejte do poptávky položky nebo napište poznámku.', 'err');
+    const message = [items, note ? 'Poznámka: ' + note : ''].filter(Boolean).join('\n\n');
+    submitBtn.disabled = true; submitBtn.textContent = 'Odesílám…'; quoteStatus.hidden = true;
     try {
-      if(EMAILJS_PUBLIC_KEY!=='YOUR_PUBLIC_KEY'){
-        // zpráva pro admina
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ADMIN, common);
-        // potvrzení pro zákazníka
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CUSTOMER, common);
-        // úspěch: změň tlačítko na Odesláno, vyčisti a po chvilce zavři modal
-        localStorage.removeItem('quote_cart'); cart=[]; updateCount(); renderList(); form.reset();
-        submitBtn.textContent = 'Odesláno ✓';
-        sentOk = true;
-        setTimeout(()=>{ closeQuote(); submitBtn.textContent = originalText; submitBtn.removeAttribute('disabled'); }, 1600);
-      } else {
-        // Fallback: pokud klíče nejsou vyplněny, necháme běžet Formspree
-        form.removeEventListener('submit', arguments.callee);
-        form.submit();
+      const r = await fetch('/api/kontakt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone, message, website: el['website'].value, elapsed: Date.now() - quoteT0 })
+      });
+      const d = await r.json().catch(()=>({}));
+      if(!d.ok){
+        submitBtn.disabled = false; submitBtn.textContent = label;
+        return sayQuote(d.error === 'not_configured'
+          ? 'Odesílání poptávek zatím není zapnuté. Zavolejte prosím +420 739 032 676 nebo napište na lhotsky.stavebniny@seznam.cz.'
+          : 'Poptávku se nepodařilo odeslat. Zkuste to prosím znovu nebo zavolejte +420 739 032 676.', 'err');
       }
+      localStorage.removeItem('quote_cart'); cart = []; updateCount(); renderList(); form.reset();
+      submitBtn.textContent = 'Odesláno ✓';
+      sayQuote('Děkujeme! Poptávku jsme přijali a brzy se vám ozveme.', 'ok');
+      setTimeout(()=>{ closeQuote(); submitBtn.textContent = label; submitBtn.disabled = false; }, 1800);
     } catch(err){
-      console.error(err);
-      alert('Omlouváme se, odeslání selhalo. Zkuste to prosím znovu.');
-    } finally {
-      // když nebyl úspěch, obnov tlačítko hned
-      if(!sentOk){
-        submitBtn.textContent = originalText;
-        submitBtn.removeAttribute('disabled');
-      }
+      submitBtn.disabled = false; submitBtn.textContent = label;
+      sayQuote('Chyba připojení. Zkuste to prosím znovu nebo zavolejte +420 739 032 676.', 'err');
     }
   });
 
